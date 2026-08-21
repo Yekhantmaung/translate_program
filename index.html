@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Translator App</title>
+    
+    <!-- Browser Tab မှာပေါ်မည့် Icon (Favicon) -->
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/3898/3898082.png">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pyidaungsu:wght@400;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Pyidaungsu', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2 i {
+            color: #764ba2;
+        }
+
+        .translator-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .box {
+            position: relative;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 120px;
+            border: none;
+            outline: none;
+            background: transparent;
+            resize: none;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .lang-select {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        select {
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            padding: 5px 10px;
+            outline: none;
+            font-size: 14px;
+            background: #fff;
+            cursor: pointer;
+        }
+
+        .icons-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icons-group i {
+            cursor: pointer;
+            color: #667eea;
+            font-size: 18px;
+            transition: 0.2s;
+        }
+
+        .icons-group i:hover {
+            color: #764ba2;
+        }
+
+        .exchange {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: -5px 0;
+        }
+
+        .exchange i {
+            background: #fff;
+            color: #667eea;
+            border: 1px solid #ddd;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .exchange i:hover {
+            background: #667eea;
+            color: #fff;
+        }
+
+        button.translate-btn {
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 5px;
+        }
+
+        button.translate-btn:hover {
+            background: #5a6fd6;
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 15px; }
+            h2 { font-size: 20px; }
+            textarea { height: 100px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2><i class="fa-solid fa-hands-asl-interpreting"></i> Language Translator</h2>
+        
+        <div class="translator-wrapper">
+            <!-- Source Box -->
+            <div class="box">
+                <textarea id="from-text" placeholder="စာသားရိုက်ထည့်ပါ..."></textarea>
+                <div class="controls">
+                    <div class="lang-select">
+                        <select id="from-lang">
+                            <option value="my" selected>မြန်မာ</option>
+                            <option value="en">English</option>
+                            <option value="th">Thai</option>
+                            <option value="zh">Chinese</option>
+                            <option value="ja">Japanese</option>
+                            <option value="ko">Korean</option>
+                        </select>
+                    </div>
+                    <div class="icons-group">
+                        <i id="from-translate" class="fa-solid fa-language" title="ဘာသာပြန်ရန်"></i>
+                        <i id="from-speak" class="fa-solid fa-volume-high" title="အသံထွက်နားဆင်ရန်"></i>
+                        <i id="from-copy" class="fa-solid fa-copy" title="ကူးယူရန်"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exchange Button -->
+            <div class="exchange">
+                <i id="exchange-icon" class="fa-solid fa-arrow-right-arrow-left"></i>
+            </div>
+
+            <!-- Target Box -->
+            <div class="box">
+                <textarea id="to-text" placeholder="ဘာသာပြန်ချက် ထွက်လာမည်..." readonly></textarea>
+                <div class="controls">
+                    <div class="lang-select">
+                        <select id="to-lang">
+                            <option value="en" selected>English</option>
+                            <option value="my">မြန်မာ</option>
+                            <option value="th">Thai</option>
+                            <option value="zh">Chinese</option>
+                            <option value="ja">Japanese</option>
+                            <option value="ko">Korean</option>
+                        </select>
+                    </div>
+                    <div class="icons-group">
+                        <i id="to-translate" class="fa-solid fa-language" title="ဘာသာပြန်ရန်"></i>
+                        <i id="to-speak" class="fa-solid fa-volume-high" title="အသံထွက်နားဆင်ရန်"></i>
+                        <i id="to-copy" class="fa-solid fa-copy" title="ကူးယူရန်"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="translate-btn" id="translate-btn">ဘာသာပြန်မည်</button>
+    </div>
+
+    <script>
+        const fromText = document.querySelector("#from-text"),
+              toText = document.querySelector("#to-text"),
+              fromLang = document.querySelector("#from-lang"),
+              toLang = document.querySelector("#to-lang"),
+              exchangeIcon = document.querySelector("#exchange-icon"),
+              translateBtn = document.querySelector("#translate-btn");
+
+        function performTranslation() {
+            let text = fromText.value.trim();
+            if(!text) return;
+            toText.value = "";
+            toText.setAttribute("placeholder", "ဘာသာပြန်နေသည်...");
+            
+            let translateFrom = fromLang.value;
+            let translateTo = toLang.value;
+            let apiUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${translateFrom}|${translateTo}`;
+            
+            fetch(apiUrl)
+            .then(res => res.json())
+            .then(data => {
+                if (data.responseData.translatedText) {
+                    toText.value = data.responseData.translatedText;
+                } else {
+                    toText.value = "ဘာသာပြန်၍မရပါ။";
+                }
+                toText.setAttribute("placeholder", "ဘာသာပြန်ချက် ထွက်လာမည်...");
+            })
+            .catch(() => {
+                toText.value = "အမှားအယွင်းရှိပါသည်။";
+                toText.setAttribute("placeholder", "ဘာသာပြန်ချက် ထွက်လာမည်...");
+            });
+        }
+
+        translateBtn.addEventListener("click", performTranslation);
+        document.querySelector("#from-translate").addEventListener("click", performTranslation);
+        
+        document.querySelector("#to-translate").addEventListener("click", () => {
+            let temp = fromText.value;
+            fromText.value = toText.value;
+            toText.value = temp;
+
+            let tempLang = fromLang.value;
+            fromLang.value = toLang.value;
+            toLang.value = tempLang;
+            performTranslation(); 
+        });
+
+        exchangeIcon.addEventListener("click", () => {
+            let tempText = fromText.value;
+            fromText.value = toText.value;
+            toText.value = tempText;
+
+            let tempLang = fromLang.value;
+            fromLang.value = toLang.value;
+            toLang.value = tempLang;
+        });
+
+        const allIcons = document.querySelectorAll(".icons-group i");
+        allIcons.forEach(icon => {
+            icon.addEventListener("click", ({target}) => {
+                if(target.classList.contains("fa-copy")) {
+                    if(target.id == "from-copy") {
+                        navigator.clipboard.writeText(fromText.value);
+                    } else {
+                        navigator.clipboard.writeText(toText.value);
+                    }
+                    alert("စာသားများကို ကူးယူပြီးပါပြီ။");
+                } 
+                else if (target.classList.contains("fa-volume-high")) {
+                    let utterance;
+                    if(target.id == "from-speak") {
+                        utterance = new SpeechSynthesisUtterance(fromText.value);
+                        utterance.lang = fromLang.value;
+                    } else {
+                        utterance = new SpeechSynthesisUtterance(toText.value);
+                        utterance.lang = toLang.value;
+                    }
+                    speechSynthesis.speak(utterance);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
